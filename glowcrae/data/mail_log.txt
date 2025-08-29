@@ -1,0 +1,18 @@
+=== 2025-08-29T12:01:49+02:00 ===
+To: mitulsavani100@gmail.com
+Subject: Reset your GLOWCARE password
+
+<p>Hello mitul,</p><p>Click the link below to reset your password. This link expires in 1 hour.</p><p><a href="http://localhost/glowcrae/glowcrae/reset-password.php?token=64b9c2d8f768c00973c525dc96efa4a46a30f3180588c524e8de47a14ce7b01f">Reset your password</a></p><p>If you did not request this, you can ignore this email.</p>
+
+=== 2025-08-29T12:01:53+02:00 ===
+To: mitulsavani100@gmail.com
+Subject: Reset your GLOWCARE password
+
+<p>Hello mitul,</p><p>Click the link below to reset your password. This link expires in 1 hour.</p><p><a href="http://localhost/glowcrae/glowcrae/reset-password.php?token=ea8f28defa122f16e0d6591d6a3398561fd135345d0e29aa8ef64f39ba81f8f6">Reset your password</a></p><p>If you did not request this, you can ignore this email.</p>
+
+=== 2025-08-29T12:02:20+02:00 ===
+To: mitulsavani100@gmail.com
+Subject: Reset your GLOWCARE password
+
+<p>Hello mitul,</p><p>Click the link below to reset your password. This link expires in 1 hour.</p><p><a href="http://localhost/glowcrae/glowcrae/reset-password.php?token=40439df560a94f6e75d5f1a2396a3617d0484e2cdd2f63cdef5da160faa50887">Reset your password</a></p><p>If you did not request this, you can ignore this email.</p>
+
