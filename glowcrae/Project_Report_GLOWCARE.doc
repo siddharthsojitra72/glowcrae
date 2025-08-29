@@ -1,0 +1,142 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Arial;}{\f1 Times New Roman;}}
+\paperw12240\paperh15840\margl1440\margr1440\margt1440\margb1440
+
+\fs28\b GLOWCARE - E-commerce Skincare Platform\b0\par
+\fs20 College Project Report\par
+\par
+\b Student Details\b0\par
+- Name: ____________________________\par
+- Roll No: _________________________\par
+- Course/Semester: ________________\par
+- College: ________________________\par
+\par
+\b Abstract\b0\par
+GLOWCARE is a PHP-based e-commerce web application for skincare products. It provides a complete shopping experience including product catalog, cart, wishlist, checkout, orders, user account management, and an admin panel to manage products and categories. The project uses SQLite for storage and Bootstrap for modern responsive UI.\par
+\par
+\b Objectives\b0\par
+- Build an end-to-end e-commerce experience for skincare.\par
+- Implement secure user authentication and account management.\par
+- Provide an admin interface to manage products, categories, and monitor orders.\par
+- Ensure responsive, accessible UI with performant front-end interactions.\par
+\par
+\b Technology Stack\b0\par
+- Programming Languages: PHP 7.4+, HTML5, CSS3, JavaScript (ES6).\par
+- Frameworks/Libraries: Bootstrap 5, Bootstrap Icons, Swiper.js.\par
+- Database: SQLite 3 (file-based).\par
+- Server: Apache (XAMPP on Windows).\par
+- Storage: Local filesystem for product images (assets/).\par
+\par
+\b System Architecture\b0\par
+- Presentation Layer: PHP templates with Bootstrap-based components.\par
+- Application Layer: Procedural PHP with helper functions for auth, products, cart, wishlist, orders (see inc/).\par
+- Data Layer: PDO (SQLite) with schema auto-initialization from sql/schema.sql.\par
+- Session Management: Native PHP sessions.\par
+\par
+\b Core Features\b0\par
+1) Product Catalog\par
+- Browse featured and category products with images, pricing, and details.\par
+- Product details page via slug with description, price, and stock.\par
+\par
+2) Shopping Cart\par
+- Add to cart (AJAX endpoints).\par
+- Update quantities, remove items, and persistent cart per session/user.\par
+- Real-time cart count in header.\par
+\par
+3) Wishlist\par
+- Save or remove products for logged-in users.\par
+- Wishlist count badge and page to view items.\par
+\par
+4) Checkout & Orders\par
+- Checkout page collects customer and address details, creates order and order items.\par
+- Order success page with confirmation.\par
+- Order history in user dashboard.\par
+\par
+5) User Accounts\par
+- Registration, login, logout.\par
+- Dashboard: profile update, order history, account security (password change/delete).\par
+- Password reset flow via token table.\par
+\par
+6) Admin Panel\par
+- Add products (name, slug, descriptions, price, SKU, stock, category, image, featured).\par
+- Add categories (name, slug, description).\par
+- View latest orders with status, totals, and dates.\par
+\par
+7) Responsive UI/UX\par
+- Mobile-first design, off-canvas navigation, hero carousels.\par
+- Toasts/modals and micro-interactions for a smooth experience.\par
+\par
+\b Database Schema (SQLite)\b0\par
+- users(id, name, email, password_hash, is_admin, created_at).\par
+- categories(id, name, slug, description, image_url, created_at).\par
+- products(id, name, slug, description, short_description, price, compare_price, sku, stock_quantity, category_id, image_url, gallery_images, is_featured, is_active, meta_title, meta_description, created_at, updated_at).\par
+- cart_items(id, session_id, user_id, product_id, quantity, created_at, updated_at).\par
+- orders(id, user_id, order_number, status, total_amount, shipping_amount, tax_amount, customer_name, customer_email, shipping_address, billing_address, payment_method, payment_status, notes, created_at, updated_at).\par
+- order_items(id, order_id, product_id, quantity, price, total).\par
+- reviews(id, product_id, user_id, name, email, rating, title, comment, is_approved, created_at).\par
+- password_resets(id, user_id, token, expires_at, created_at).\par
+\par
+\b Key Pages\b0\par
+- index.php: Homepage with hero carousel, featured products, newsletter, and sections.\par
+- product.php: Product details via slug.\par
+- cart.php: Cart view and updates.\par
+- checkout.php: Checkout form and order placement.\par
+- order-success.php: Confirmation after purchase.\par
+- wishlist.php: Saved items for logged-in users.\par
+- login.php, register.php, logout.php: Authentication flow.\par
+- dashboard.php: User profile and orders.\par
+- admin.php: Admin panel for products, categories, and orders.\par
+- contact.php, faq.php, our-story.php, learn.php: Informational pages.\par
+\par
+\b API Endpoints (AJAX)\b0\par
+- add-to-cart.php: Add product to cart (POST: product_id, quantity).\par
+- update-cart-quantity.php: Update quantity or remove.\par
+- toggle-wishlist.php: Add\/remove wishlist items.\par
+- get-order-details.php: Fetch order details for display.\par
+- update-profile.php: Update user profile.\par
+- subscribe.php: Newsletter subscription.\par
+\par
+\b Security Considerations\b0\par
+- Prepared statements for DB queries via PDO.\par
+- Session-based authentication and authorization checks (require_login).\par
+- Server-side input validation and escaping for outputs.\par
+\par
+\b Installation & Setup\b0\par
+Prerequisites: XAMPP (Apache + PHP + SQLite).\par
+Steps:\par
+1. Place the project folder at C:\\xampp\\htdocs\\glowcrae\par
+2. Start Apache in XAMPP Control Panel.\par
+3. Visit http:\\/\\/localhost\\glowcrae\\index.php\par
+4. Database initializes automatically from sql\\schema.sql into data\\glowcrae.sqlite.\par
+5. Create a user account; optionally promote to admin via SQL:\par
+\pard\li720 UPDATE users SET role = 'admin' WHERE email = 'user@example.com';\par
+\pard\li0\par
+\b How It Works (Flow)\b0\par
+- Homepage loads featured products via getProducts(8, true).\par
+- Cart operations use cart_items with session_id and optional user_id; header shows real-time counts.\par
+- Wishlist associates products to a user; buttons toggle state via AJAX.\par
+- Checkout creates order and order_items, then clears cart.\par
+- Dashboard pulls recent orders by user_id or customer_email.\par
+- Admin creates products and categories; orders view aggregates item counts.\par
+\par
+\b Testing & Validation\b0\par
+- Manual functional testing for add-to-cart, wishlist toggle, checkout, and admin create.\par
+- Input validation on server, output escaping, and error handling for DB operations.\par
+\par
+\b Future Enhancements\b0\par
+- Payment gateway integration (Razorpay\/Stripe).\par
+- Role-based admin middleware and permissions.\par
+- Image upload with server-side validation.\par
+- Search, filters, and pagination for catalog.\par
+- Email notifications for orders and password resets.\par
+\par
+\b References\b0\par
+- Official PHP manual, Bootstrap docs, SQLite documentation.\par
+\par
+\b Conclusion\b0\par
+GLOWCARE demonstrates a complete, modular e-commerce implementation suitable for academic evaluation and real-world extension. It showcases end-to-end flows, solid database design, and a responsive UI using widely adopted web technologies.\par
+\par
+\b Sign-off\b0\par
+Reviewed by: ____________________\tab Date: ____________\par
+\par
+}

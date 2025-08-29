@@ -275,7 +275,7 @@ include __DIR__ . '/inc/header.php';
 
             <!-- Button -->
             <div class="text-center">
-                <a href="/skincare-kits" class="btn rounded-pill px-4 py-2 skincare-kits">
+                <a href="<?php echo $basePath; ?>/best-sellers.php" class="btn rounded-pill px-4 py-2 skincare-kits">
                     Shop the Routine
                 </a>
             </div>
